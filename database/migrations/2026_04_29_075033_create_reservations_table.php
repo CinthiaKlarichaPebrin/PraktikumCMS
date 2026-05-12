@@ -11,9 +11,20 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('reservations', function (Blueprint $table) {
-            $table->id();
+            Schema::create('reservations', function (Blueprint $table) {
+            $table->id('id_reservation');
+            $table->unsignedBigInteger('id_guest');
+            $table->unsignedBigInteger('id_staff');
+            $table->date('tanggal_reservation');
+            $table->date('tanggal_checkin');
+            $table->date('tanggal_checkout');
+            $table->string('status_reservation', 20);
+            $table->double('total_harga');
             $table->timestamps();
+
+            
+            $table->foreign('ID_GUEST')->references('ID_GUEST')->on('guests')->onDelete('cascade');
+            $table->foreign('ID_STAFF')->references('ID_STAFF')->on('staffs')->onDelete('cascade');
         });
     }
 

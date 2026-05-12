@@ -11,8 +11,15 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('rooms', function (Blueprint $table) {
-            $table->id();
+            Schema::create('rooms', function (Blueprint $table) {
+            $table->id('id_room');
+            $table->string('tipe_room', 50);
+            $table->double('harga_permalam');
+            $table->integer('kapasitas');
+            $table->string('fasilitas', 100);
+            $table->integer('lantai_room');
+            $table->string('view_room', 100);
+            $table->string('status_room', 20)->default('Tersedia');
             $table->timestamps();
         });
     }

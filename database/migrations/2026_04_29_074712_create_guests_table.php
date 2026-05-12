@@ -12,7 +12,13 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('guests', function (Blueprint $table) {
-            $table->id();
+            $table->id('ID_GUEST');
+            $table->string('nama_guest', 100);
+            $table->string('jenis_identitas', 50);
+            $table->string('no_identitas', 50);
+            $table->string('no_telpon', 50);
+            $table->string('email', 100)->unique();
+            $table->string('alamat', 255);
             $table->timestamps();
         });
     }

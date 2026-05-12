@@ -10,9 +10,13 @@ return new class extends Migration
      * Run the migrations.
      */
     public function up(): void
-    {
+        {
         Schema::create('staffs', function (Blueprint $table) {
-            $table->id();
+            $table->id('ID_STAFF');
+            $table->string('nama_staff', 100);
+            $table->string('email', 100)->unique();
+            $table->string('password', 255); 
+            $table->string('jabatan', 100);
             $table->timestamps();
         });
     }
